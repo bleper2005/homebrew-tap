@@ -9,7 +9,7 @@ jobs:
       - name: Install Boardlink from this tap
         run: |
           brew tap bleper2005/tap
-          brew audit --cask bleper2005/tap/boardlink || true
+          brew audit --cask bleper2005/tap/boardlink 2>&1 | tail -20 || true
           brew install --cask bleper2005/tap/boardlink
           test -d /Applications/Boardlink.app
           xattr -dr com.apple.quarantine /Applications/Boardlink.app || true
