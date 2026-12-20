@@ -1,0 +1,20 @@
+name: Test install
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - name: Install Boardlink from this tap
+        run: |
+          brew tap bleper2005/tap
+          brew audit --cask bleper2005/tap/boardlink || true
+          brew install --cask bleper2005/tap/boardlink
+          test -d /Applications/Boardlink.app
+          xattr -dr com.apple.quarantine /Applications/Boardlink.app || true
+          /Applications/Boardlink.app/Contents/MacOS/boardlink &
+          pid=$!
+          sleep 15
+          kill -0 $pid
+          kill $pid
